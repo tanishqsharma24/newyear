@@ -12,6 +12,42 @@
     />
   </head>
   <body>
+    <!-- INTRO SCREEN: paste all of this just after the <body> tag -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  #ny-intro{
+    /* Theme: change these to match your site */
+    --bg:#2a0e2e; --text:#fff4e6; --accent:#ffc96b;
+    position:fixed; inset:0; z-index:99999; overflow:hidden auto;
+    display:flex; flex-direction:column; align-items:center;
+    background:var(--bg); color:var(--text); text-align:center;
+    padding:24px; box-sizing:border-box; transition:opacity .8s, visibility .8s;
+  }
+  #ny-intro.gone{opacity:0; visibility:hidden}
+  html:has(#ny-intro:not(.gone)){overflow:hidden}
+  #ny-intro .box{margin:auto}
+  #ny-intro h1{margin:0; font:400 clamp(3rem,13vw,7.5rem)/1.2 'Great Vibes',cursive; color:var(--accent)}
+  #ny-intro h1 span{display:inline-block; margin:0 .12em; animation:ny-fly 1.4s cubic-bezier(.2,.8,.2,1) both}
+  #ny-intro h1 span:nth-child(1){--x:-100vw; --y:0}
+  #ny-intro h1 span:nth-child(2){--x:0; --y:-100vh; animation-delay:.5s}
+  #ny-intro h1 span:nth-child(3){--x:100vw; --y:0; animation-delay:1s}
+  #ny-intro h1 span:nth-child(4){--x:0; --y:100vh; animation-delay:1.5s}
+  #ny-intro p{max-width:30ch; margin:24px auto 36px; font:700 clamp(1.4rem,5vw,2.2rem)/1.5 'Cormorant Garamond',serif; text-shadow:0 0 6px var(--accent),0 0 18px var(--accent),0 0 36px var(--accent); animation:ny-fade 1.5s 2.8s both}
+  #ny-intro button{font:500 1.2rem 'Cormorant Garamond',serif; padding:12px 32px; border:1px solid var(--accent); border-radius:40px; background:none; color:var(--text); cursor:pointer; animation:ny-fade 1s 3.8s both}
+  @keyframes ny-fly{from{opacity:0; transform:translate(var(--x),var(--y)) rotate(-20deg)}}
+  @keyframes ny-fade{from{opacity:0; transform:translateY(16px)}}
+  @media (prefers-reduced-motion:reduce){#ny-intro *{animation:none!important}}
+</style>
+<div id="ny-intro">
+  <div class="box">
+    <h1><span>Happy</span> <span>New</span> <span>Year</span> <span>2027</span></h1>
+    <p>The purest brother–sister bond which I have experienced in 2026</p>
+    <button type="button" onclick="document.getElementById('ny-intro').classList.add('gone')">Open your surprise</button>
+  </div>
+</div>
+<!-- END OF INTRO SCREEN -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
