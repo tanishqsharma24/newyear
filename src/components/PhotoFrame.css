@@ -1,0 +1,196 @@
+.photo-frame-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.72rem;
+  opacity: 0;
+  animation: frameEntrance 0.75s var(--ease-smooth) forwards;
+  animation-delay: calc(0.42s + var(--stagger, 0ms));
+}
+
+/* Subtle artistic rhythm across the 5 frames on desktop */
+.photo-frame-card.is-offset {
+  margin-top: 1.15rem;
+}
+
+/* Outer frame button: starts SQUARE, morphs smoothly to CIRCLE on hover */
+.photo-frame-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 9px;
+  border-radius: 6px;
+  background: var(--frame-bg);
+  border: 1.5px solid var(--frame-border);
+  box-shadow: var(--frame-shadow);
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-radius 0.58s var(--ease-morph),
+    transform 0.48s var(--ease-morph),
+    box-shadow 0.45s ease,
+    border-color 0.4s ease;
+}
+
+/* Decorative dashed pink ring that blooms around the circle on hover */
+.photo-frame-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(217, 107, 147, 0.42);
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 0.42s ease,
+    transform 0.55s var(--ease-morph),
+    border-radius 0.58s var(--ease-morph);
+}
+
+/* Inner photo window: starts SQUARE, morphs smoothly to CIRCLE on hover */
+.photo-frame-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-radius 0.58s var(--ease-morph);
+}
+
+.frame-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s var(--ease-smooth);
+}
+
+/* Aesthetic placeholder before photos are added */
+.frame-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: var(--ink-muted);
+  border: 1px dashed rgba(184, 74, 114, 0.25);
+  border-radius: inherit;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.placeholder-number {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--pink-deep);
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+
+.placeholder-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--pink-rose);
+  opacity: 0.8;
+  transition: transform 0.45s var(--ease-morph);
+}
+
+.placeholder-hint {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+/* Hover & Keyboard Focus: SQUARE -> CIRCULAR morph animation */
+.photo-frame-shell:hover,
+.photo-frame-shell:focus-visible {
+  border-radius: 50%;
+  border-color: rgba(217, 107, 147, 0.58);
+  transform: translateY(-10px) scale(1.06);
+  box-shadow: var(--frame-shadow-hover);
+}
+
+.photo-frame-shell:hover .photo-frame-media,
+.photo-frame-shell:focus-visible .photo-frame-media {
+  border-radius: 50%;
+}
+
+.photo-frame-shell:hover .photo-frame-ring,
+.photo-frame-shell:focus-visible .photo-frame-ring {
+  opacity: 1;
+  border-radius: 50%;
+  transform: scale(1.03);
+}
+
+.photo-frame-shell:hover .frame-image,
+.photo-frame-shell:focus-visible .frame-image {
+  transform: scale(1.1);
+}
+
+.photo-frame-shell:hover .placeholder-icon,
+.photo-frame-shell:focus-visible .placeholder-icon {
+  transform: scale(1.14);
+}
+
+.photo-frame-shell:hover .frame-placeholder,
+.photo-frame-shell:focus-visible .frame-placeholder {
+  border-color: rgba(184, 74, 114, 0.42);
+  color: var(--ink-heading);
+}
+
+.frame-file-input {
+  display: none;
+}
+
+.photo-frame-caption {
+  text-align: center;
+  max-width: 100%;
+  min-height: 2.55em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: 0.1rem;
+  transition: transform 0.4s var(--ease-smooth);
+}
+
+.photo-frame-card:hover .photo-frame-caption {
+  transform: translateY(-2px);
+}
+
+.caption-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 1.5vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink-heading);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+@keyframes frameEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 980px) {
+  .photo-frame-card.is-offset {
+    margin-top: 0;
+  }
+}

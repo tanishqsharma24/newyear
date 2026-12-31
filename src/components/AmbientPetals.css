@@ -1,0 +1,58 @@
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petal {
+  position: absolute;
+  top: -32px;
+  border-radius: 65% 35% 60% 40% / 55% 45% 55% 45%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(246, 179, 203, 0.62) 60%,
+    rgba(229, 127, 165, 0.42) 100%
+  );
+  opacity: 0;
+  animation: petalFloat linear infinite;
+  filter: blur(0.2px);
+}
+
+.sparkle {
+  position: absolute;
+  color: rgba(217, 107, 147, 0.48);
+  font-size: 0.95rem;
+  animation: sparklePulse 4.2s ease-in-out infinite;
+}
+
+@keyframes petalFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.52;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 24px), 108vh, 0) rotate(260deg);
+  }
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.15) rotate(18deg);
+  }
+}

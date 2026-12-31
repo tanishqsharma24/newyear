@@ -1,0 +1,92 @@
+.page-shell {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Landing page hero shell */
+.landing-page {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.5rem, 3.5vh, 2.75rem) clamp(1.25rem, 4vw, 3.5rem);
+  overflow: hidden;
+  background: radial-gradient(
+      680px 420px at 12% 18%,
+      rgba(255, 214, 229, 0.55),
+      transparent 70%
+    ),
+    radial-gradient(
+      640px 440px at 88% 82%,
+      rgba(247, 194, 215, 0.52),
+      transparent 70%
+    ),
+    linear-gradient(165deg, #ffffff 0%, #fff4f8 46%, #fbe5ee 100%);
+}
+
+/* Soft decorative corner halo */
+.landing-page::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 26px;
+  border: 1px solid rgba(217, 107, 147, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.65rem, 3.2vh, 2.55rem);
+}
+
+/* Split top row: catchy personal note card on LEFT, New Year wishes on RIGHT */
+.hero-split {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3.25rem);
+}
+
+@media (max-width: 920px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Show heading first on small screens, note card directly beneath */
+  .hero-split > .hero-wishes {
+    order: -1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-page::before {
+    inset: 8px;
+    border-radius: 18px;
+  }
+}

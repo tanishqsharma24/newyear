@@ -1,0 +1,35 @@
+.photo-gallery {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: fadeSlideUp 0.9s var(--ease-smooth) 0.42s both;
+}
+
+.frames-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.95rem, 2vw, 1.65rem);
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .frames-grid {
+    grid-template-columns: repeat(3, minmax(0, 190px));
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .frames-grid {
+    grid-template-columns: repeat(2, minmax(0, 165px));
+    gap: 1rem;
+  }
+
+  /* Center the 5th frame neatly on mobile */
+  .frames-grid > :nth-child(5) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(165px, 100%);
+  }
+}
